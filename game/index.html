@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Lanterns — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="lamp lamp-a"></span><span class="lamp lamp-b"></span></div>
+      <div>
+        <h1>Twin Lanterns</h1>
+        <p class="tagline">a spot-the-difference hunt</p>
+      </div>
+    </div>
+    <div class="hud-stats">
+      <div class="stat level-stat">
+        <span class="stat-label" id="level-label">Level 1 of 5</span>
+        <span class="stat-value" id="level-name">Harbor at Dusk</span>
+      </div>
+      <div class="stat counter-stat">
+        <span class="stat-label">Differences</span>
+        <span class="stat-value" id="counter">0 of 5 found · 5 remain</span>
+        <span class="pips" id="pips" aria-hidden="true"></span>
+      </div>
+      <div class="stat timer-stat">
+        <span class="stat-label">Time</span>
+        <span class="stat-value" id="clock">2:30</span>
+        <span class="timer-track"><span class="timer-fill" id="timer-fill"></span></span>
+      </div>
+      <div class="stat score-stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score">0</span>
+        <span class="combo" id="combo"></span>
+      </div>
+    </div>
+  </header>
+
+  <main id="stage">
+    <figure class="panel-frame">
+      <canvas id="panel-left" width="1200" height="900" aria-label="Original picture"></canvas>
+      <figcaption><span class="panel-dot dot-original"></span>Original</figcaption>
+    </figure>
+    <figure class="panel-frame">
+      <canvas id="panel-right" width="1200" height="900" aria-label="Twin picture with differences"></canvas>
+      <figcaption><span class="panel-dot dot-twin"></span>The twin — spot what changed</figcaption>
+    </figure>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay"></div>
+  </main>
+
+  <footer id="controls">
+    <button id="btn-hint" type="button">Hint <span class="key">H</span> <span id="hint-count" class="badge">3</span></button>
+    <button id="btn-pause" type="button">Pause <span class="key">P</span></button>
+    <button id="btn-restart" type="button">Restart level <span class="key">R</span></button>
+    <button id="btn-mute" type="button">Sound on <span class="key">M</span></button>
+    <div class="level-dots" id="level-dots" aria-label="Levels"></div>
+    <p class="howto">Click either picture where they differ. Wrong clicks cost 5 seconds. Arrow keys move the ring, Enter marks, Tab switches picture.</p>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
