@@ -1,0 +1,30 @@
+// Seeded randomness: the same seed always paints the same scene, so the two
+// panels match everywhere except at the planted differences.
+
+export function makeRng(seed) {
+  let state = (seed >>> 0) || 1;
+  return function next() {
+    state ^= state << 13;
+    state ^= state >>> 17;
+    state ^= state << 5;
+    state >>>= 0;
+    return state / 4294967296;
+  };
+}
+
+export function rngRange(rng, low, high) {
+  return low + rng() * (high - low);
+}
+
+export function rngPick(rng, items) {
+  return items[Math.floor(rng() * items.length) % items.length];
+}
+
+export function hashSeed(text) {
+  let hash = 2166136261;
+  for (let i = 0; i < text.length; i += 1) {
+    hash ^= text.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  return hash >>> 0;
+}
